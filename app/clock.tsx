@@ -1,14 +1,15 @@
 "use client";
+
 import { useEffect, useState } from "react";
 
-const format = new Intl.DateTimeFormat("en-US", {
+const formatter = new Intl.DateTimeFormat("en-US", {
   dateStyle: "long",
   timeStyle: "medium",
   timeZone: "Europe/Berlin",
 });
 
 export default function Clock() {
-  const [now, setNow] = useState(null);
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -17,5 +18,9 @@ export default function Clock() {
     return () => clearInterval(id);
   }, []);
 
-  return <p className="clock">{now ? `${format.format(now)} in Germany` : "\u00a0"}</p>;
+  return (
+    <p className="text-base leading-[1.8] text-muted tabular-nums">
+      {now ? `${formatter.format(now)} in Germany` : "\u00a0"}
+    </p>
+  );
 }

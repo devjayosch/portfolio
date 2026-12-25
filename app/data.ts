@@ -1,19 +1,4 @@
-export type Project = {
-  title: string;
-  text: string;
-  year: number;
-  url: string;
-};
-
-type PortfolioData = {
-  name: string;
-  about: string[];
-  links: { label: string; url: string }[];
-  projects: Project[];
-};
-
-
-export const data: PortfolioData = {
+export const data = {
   name: "Jayosch",
   about: [
     `Hi! I'm Jay, a student and aspiring software engineer from Germany. I'm interested in software development, cybersecurity, and UI/UX design.
@@ -40,3 +25,5 @@ Currently, I'm working on personal projects, improving my programming skills, an
     },
   ],
 };
+
+export type Project = (typeof data.projects)[number];

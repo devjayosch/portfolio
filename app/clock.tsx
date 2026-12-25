@@ -2,25 +2,24 @@
 
 import { useEffect, useState } from "react";
 
-const formatter = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "long",
-  timeStyle: "medium",
-  timeZone: "Europe/Berlin",
-});
-
 export default function Clock() {
-  const [now, setNow] = useState<Date | null>(null);
+  const [time, setTime] = useState("");
 
   useEffect(() => {
-    const tick = () => setNow(new Date());
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
+    function update() {
+      setTime(
+        new Date().toLocaleString("en-US", {
+          dateStyle: "long",
+          timeStyle: "medium",
+          timeZone: "Europe/Berlin",
+        })
+      );
+    }
+
+    update();
+    const timer = setInterval(update, 1000);
+    return () => clearInterval(timer);
   }, []);
 
-  return (
-    <p className="text-base leading-[1.8] text-muted tabular-nums">
-      {now ? `${formatter.format(now)} in Germany` : "\u00a0"}
-    </p>
-  );
+  return <p className="h-8 text-base text-muted tabular-nums">{time && `${time} in Germany`}</p>;
 }
